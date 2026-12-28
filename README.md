@@ -13,7 +13,7 @@ Buka [index.html](materi-01/index.html) di browser.
 | Muat profil |Seluruh elemen struktur semantik HTML, identitas, dan daftar tampil lengkap |
 | Periksa tautan dan struktur heading | Hierarki heading berurutan dan tautan navigasi berfungsi normal |
 
-[Bukti tampilan](materi-01/bukti/tampilan.png)
+[Bukti tampilan](materi-01/bukti/Tampilan.png)
 
 ## Materi 02 - Pendaftaran Workshop
 
@@ -24,7 +24,9 @@ Buka [index.html](materi-02/index.html) di browser.
 | Submit form dengan input wajib kosong | Browser menahan pengiriman dan menampilkan peringatan validasi HTML5 |
 | Isi seluruh field dengan format valid lalu kirim | Form tervalidasi tanpa error dan seluruh atribut label terhubung ke input |
 
-[Bukti tampilan](materi-02/bukti/tampilan.png)
+[Bukti tampilan 1](materi-02/bukti/Tampilan1.png)
+[Bukti tampilan 2](materi-02/bukti/Tampilan2.png)
+[Bukti ucapan terima kasih](materi-02/bukti/Terimakasih.png)
 
 ## Materi 03 - Kartu Profil Mentor
 
@@ -35,7 +37,7 @@ Buka [index.html](materi-03/index.html) di browser.
 | Muat halaman kartu profil | Tipografi, warna, jarak padding/margin, dan border kartu tampil rapi |
 |Arahkan kursor (hover) ke tombol aksi |Efek transisi warna tombol aktif dengan kontras teks yang jelas |
 
-[Bukti tampilan](materi-03/bukti/tampilan.png)
+[Bukti tampilan](materi-03/bukti/Tampilan.png)
 
 ## Materi 04 - Galeri Proyek Responsif
 
