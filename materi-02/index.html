@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pendaftaran Workshop Kampus</title>
+    <style>
+      table {
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        border: 1px solid #555;
+        padding: 8px;
+      }
+      td:first-child {
+        white-space: nowrap;
+      }
+      .jadwal {
+        overflow-x: auto;
+      }
+      audio,
+      video {
+        display: block;
+        max-width: 100%;
+      }
+      .isian > label,
+      .isian > input,
+      .isian > select,
+      fieldset label {
+        display: block;
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+      legend {
+        padding: 0;
+      }
+      hr {
+        margin-block: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Workshop Web Dasar</h1>
+      <p>
+        Pelatihan HTML, CSS, dan praktik membuat halaman web untuk mahasiswa
+        UNAMA Jambi.
+      </p>
+      <nav aria-label="Navigasi workshop">
+        <a href="#jadwal">Jadwal</a> | <a href="#media">Media</a> |
+        <a href="#daftar">Pendaftaran</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="jadwal">
+        <h2>Jadwal Sesi Workshop</h2>
+        <div class="jadwal">
+          <table>
+            <caption>
+              Susunan Acara Workshop Web Dasar
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Waktu</th>
+                <th scope="col">Materi Sesi</th>
+                <th scope="col">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>09.00–10.00</td>
+                <td>HTML</td>
+                <td>Struktur dokumen, elemen semantik, tabel, dan formulir.</td>
+              </tr>
+              <tr>
+                <td>10.00–11.00</td>
+                <td>CSS</td>
+                <td>Warna, tipografi, box model, dan tata letak.</td>
+              </tr>
+              <tr>
+                <td>11.00–12.00</td>
+                <td>Praktik</td>
+                <td>Membuat halaman profil dan formulir pendaftaran.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <hr />
+
+      <section id="media">
+        <h2>Media Pengenalan Workshop</h2>
+        <p><strong id="judul-audio">Pembuka Workshop (Audio)</strong></p>
+        <audio
+          controls
+          preload="metadata"
+          aria-labelledby="judul-audio"
+          src="assets/pembuka.wav"
+        >
+          Browser ini tidak mendukung pemutar audio.
+        </audio>
+        <p><strong id="judul-video">Cuplikan Agenda (Video)</strong></p>
+        <video
+          controls
+          preload="metadata"
+          width="360"
+          aria-labelledby="judul-video"
+          src="assets/cuplikan-materi.mp4"
+        >
+          Browser ini tidak mendukung pemutar video.
+        </video>
+      </section>
+
+      <hr />
+
+      <section id="daftar">
+        <h2>Formulir Pendaftaran</h2>
+        <p>Gunakan data contoh untuk mencoba formulir.</p>
+        <form method="get" action="terima-kasih.html">
+          <p class="isian">
+            <label for="nama">Nama Lengkap:</label>
+            <input
+              id="nama"
+              name="nama"
+              type="text"
+              placeholder="Contoh: Dwi Fitria Sari"
+              required
+            />
+          </p>
+          <p class="isian">
+            <label for="email">Alamat Email:</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Contoh: dwi.fitria.sari@example.com"
+              required
+            />
+          </p>
+          <p class="isian">
+            <label for="kelas">Pilihan Kelas:</label>
+            <select id="kelas" name="kelas" required>
+              <option value="">-- Pilih Kelas Workshop --</option>
+              <option value="HTML">HTML Dasar</option>
+              <option value="CSS">CSS Dasar</option>
+            <option value="Praktik">Praktik</option>
+            </select>
+          </p>
+          <fieldset>
+            <legend>Tipe Peserta:</legend>
+            <label
+              ><input type="radio" name="tipe" value="mahasiswa" required />
+              Mahasiswa</label
+            >
+            <label><input type="radio" name="tipe" value="umum" /> Umum</label>
+          </fieldset>
+          <p>
+            <label
+              ><input type="checkbox" name="setuju" required /> Saya menyetujui
+              syarat dan ketentuan mengikuti workshop.</label
+            >
+          </p>
+          <button type="submit">Daftar Sekarang</button>
+        </form>
+      </section>
+    </main>
+
+    <hr />
+    <footer>
+      <p>&copy; 2026 Workshop Web Dasar · Sistem Informasi UNAMA Jambi</p>
+    </footer>
+  </body>
+</html>

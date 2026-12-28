@@ -1,0 +1,63 @@
+* { box-sizing: border-box; }
+
+:root { font-family: "Segoe UI", Arial, sans-serif; color: #26364d; background: #eff4f9; font-synthesis: none; text-rendering: optimizeLegibility; }
+body { min-width: 320px; min-height: 100vh; margin: 0; padding: 2.25rem 1rem; background: #eff4f9; }
+button, input, select { font: inherit; }
+.app-shell { width: min(100%, 63.75rem); margin: 0 auto; color: #26364d; }
+.panel { margin-bottom: 1.25rem; padding: 1.65rem 2.25rem; border: 1px solid #dce5ef; border-radius: 1.25rem; background: #fff; box-shadow: 0 .35rem 1rem rgb(26 48 76 / 3%); }
+.panel-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.5rem; }
+.panel-header h1 { margin: 0; color: #10213a; font-size: 2.25rem; line-height: 1.2; }
+.panel-header p { margin: .35rem 0 0; color: #59677d; font-size: 1.1rem; }
+.panel h2 { margin: 0 0 1.15rem; color: #10213a; font-size: 1.5rem; }
+.theme-button, .primary-button, .cancel-button, .contact-actions button { min-height: 2.9rem; padding: .55rem 1rem; border: 0; border-radius: .65rem; font-weight: 700; cursor: pointer; }
+.theme-button, .primary-button { background: #2864e8; color: #fff; }
+.theme-button:hover, .primary-button:hover { background: #1e54cf; }
+.contact-form { padding-block: 1.65rem 1.5rem; }
+.field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.field-grid label { display: grid; gap: .45rem; color: #26364d; font-weight: 500; }
+.field-grid input, .field-grid select { width: 100%; height: 3rem; padding: 0 .85rem; border: 2px solid #cbd8e7; border-radius: .65rem; background: #fff; color: #1b2c43; }
+.field-grid input::placeholder { color: #75869a; }
+.field-grid input:focus-visible, .field-grid select:focus-visible, button:focus-visible { outline: 3px solid #80b2ff; outline-offset: 2px; }
+.form-actions { display: flex; gap: .65rem; margin-top: 1.25rem; }
+.cancel-button { border: 1px solid #cbd8e7; background: #f8fafc; color: #34455e; }
+.form-error { margin: .85rem 0 0; color: #c62828; font-weight: 600; }
+.contact-panel { padding-block: 1.65rem; }
+.contact-list { display: grid; gap: .85rem; margin: 0; padding: 0; list-style: none; }
+.contact-card { display: flex; min-height: 8.6rem; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border: 1px solid #dce5ef; border-radius: .85rem; background: #f8fafc; }
+.contact-info h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 0; color: #101c32; font-size: 1.35rem; }
+.category-badge { padding: .2rem .65rem; border-radius: 999px; background: #dbeafe; color: #2059da; font-size: .9rem; font-weight: 700; }
+.contact-info p { margin: .2rem 0; font-size: 1.05rem; }
+.contact-info small { color: #778397; font-size: .9rem; }
+.contact-actions { display: flex; flex: 0 0 auto; gap: .55rem; }
+.contact-actions .edit-button { background: #fff1c2; color: #a64b00; }
+.contact-actions .delete-button { background: #ffe1e3; color: #b4232d; }
+.contact-actions button:hover { filter: brightness(.96); }
+.empty-state { padding: 1.25rem; border: 1px dashed #cbd8e7; border-radius: .8rem; background: #f8fafc; color: #657991; text-align: center; }
+
+.app-shell.dark { color: #eaf0fa; }
+body:has(.app-shell.dark) { background: #030817; }
+.dark .panel { border-color: #202d42; background: #101a2d; }
+.dark .panel-header h1, .dark .panel h2, .dark .contact-info h3 { color: #f4f7fb; }
+.dark .panel-header p, .dark .contact-info p { color: #c3cede; }
+.dark .field-grid label { color: #edf2fb; }
+.dark .field-grid input, .dark .field-grid select { border-color: #34445d; background: #1e2a3d; color: #f4f7fb; }
+.dark .contact-card, .dark .empty-state { border-color: #34445d; background: #1e2a3d; }
+.dark .contact-info small { color: #a6b2c4; }
+.dark .theme-button, .dark .primary-button { background: #2864e8; }
+.dark .cancel-button { border-color: #34445d; background: #1e2a3d; color: #edf2fb; }
+
+@media (max-width: 760px) {
+  body { padding: 1rem .65rem; }
+  .panel { padding: 1.3rem; border-radius: 1rem; }
+  .panel-header { align-items: flex-start; }
+  .panel-header h1 { font-size: 1.8rem; }
+  .panel-header p { font-size: 1rem; }
+  .field-grid { grid-template-columns: 1fr; gap: .8rem; }
+}
+@media (max-width: 520px) {
+  .panel-header { flex-direction: column; }
+  .theme-button { align-self: flex-end; }
+  .contact-card { align-items: flex-start; flex-direction: column; }
+  .contact-actions { align-self: flex-end; }
+  .contact-info h3 { font-size: 1.2rem; }
+}

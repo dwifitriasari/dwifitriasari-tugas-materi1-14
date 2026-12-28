@@ -1,0 +1,106 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Pendaftaran - Dwi Fitria Sari</title>
+  <link rel="stylesheet" href="output.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="form-card">
+      <header class="form-header">
+        <div>
+          <h1>Form Pendaftaran</h1>
+          <p>Lengkapi data peserta untuk mengikuti kelas pelatihan.</p>
+        </div>
+        <button class="theme-toggle" id="tema" type="button" aria-pressed="false">Mode Gelap</button>
+      </header>
+
+      <form id="daftar" novalidate>
+        <div class="field-group">
+          <label for="nama">Nama Lengkap</label>
+          <input class="text-field" id="nama" name="nama" type="text" placeholder="Contoh: Dwi Fitria Sari" required>
+        </div>
+
+        <div class="field-group">
+          <label for="email">Alamat Email</label>
+          <input class="text-field email-field" id="email" name="email" type="email" placeholder="nama@domain.com" aria-describedby="bantuan-email" required>
+          <p class="help-text" id="bantuan-email" aria-live="polite">Gunakan format email yang valid, contohnya peserta@example.com.</p>
+        </div>
+
+        <fieldset class="class-options">
+          <legend>Pilihan Kelas</legend>
+          <label class="class-option">
+            <input type="radio" name="kelas" value="HTML dan CSS Dasar" required>
+            <span>Kelas HTML &amp; CSS Dasar</span>
+          </label>
+          <label class="class-option">
+            <input type="radio" name="kelas" value="Tailwind CSS">
+            <span>Kelas Tailwind CSS</span>
+          </label>
+          <label class="class-option unavailable">
+            <input type="radio" name="kelas" value="React" disabled>
+            <span>Kelas React (penuh)</span>
+            <span class="quota-badge">Kuota Penuh</span>
+          </label>
+        </fieldset>
+
+        <label class="agreement">
+          <input type="checkbox" name="persetujuan" required>
+          <span>Saya menyetujui tata tertib dan jadwal pelaksanaan kelas pelatihan.</span>
+        </label>
+
+        <button class="submit-button" type="submit">Kirim Pendaftaran</button>
+        <p class="form-result" id="hasil" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const tema = document.querySelector('#tema');
+    const formulir = document.querySelector('#daftar');
+    const email = document.querySelector('#email');
+    const hasil = document.querySelector('#hasil');
+
+    tema.addEventListener('click', () => {
+      const gelap = document.documentElement.classList.toggle('dark');
+      tema.setAttribute('aria-pressed', String(gelap));
+      tema.textContent = gelap ? 'Mode Terang' : 'Mode Gelap';
+    });
+
+    email.addEventListener('input', () => {
+      email.classList.toggle('has-value', email.value.length > 0);
+      email.classList.toggle('email-invalid', !email.validity.valid);
+    });
+
+    email.addEventListener('focus', () => {
+      email.classList.toggle('email-invalid', !email.validity.valid);
+    });
+
+    document.querySelectorAll('.class-option input[type="radio"]:not(:disabled)').forEach(pilihan => {
+      pilihan.addEventListener('click', () => {
+        const sebelumnyaTerpilih = pilihan.dataset.terpilih === 'true';
+        document.querySelectorAll('.class-option input[type="radio"]').forEach(radio => {
+          radio.dataset.terpilih = 'false';
+        });
+        if (sebelumnyaTerpilih) {
+          pilihan.checked = false;
+        } else {
+          pilihan.dataset.terpilih = 'true';
+        }
+      });
+    });
+
+    formulir.addEventListener('submit', event => {
+      event.preventDefault();
+      hasil.textContent = '';
+      if (!formulir.checkValidity()) {
+        formulir.reportValidity();
+        return;
+      }
+      hasil.textContent = 'Data pendaftaran berhasil diperiksa.';
+    });
+  </script>
+</body>
+</html>
